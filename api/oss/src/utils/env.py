@@ -822,19 +822,24 @@ class NewRelicConfig(BaseModel):
 class PostgresConfig(BaseModel):
     """PostgreSQL database configuration"""
 
-    uri_core: str = os.getenv("POSTGRES_URI_CORE") or (
-        f"postgresql+asyncpg://username:password@postgres:5432/agenta_{_LICENSE}_core"
-    )
-    uri_tracing: str = os.getenv("POSTGRES_URI_TRACING") or (
-        f"postgresql+asyncpg://username:password@postgres:5432/agenta_{_LICENSE}_tracing"
-    )
-    uri_supertokens: str = os.getenv("POSTGRES_URI_SUPERTOKENS") or (
-        f"postgresql://username:password@postgres:5432/agenta_{_LICENSE}_supertokens"
-    )
+    # Database-name resolution: explicit POSTGRES_URI_* wins; else compose from
+    # POSTGRES_DB_PREFIX (e.g. an EE stack adopting an OSS database sets
+    # POSTGRES_DB_PREFIX=agenta_oss); else today's default, agenta_{license}.
+    db_prefix: str = os.getenv("POSTGRES_DB_PREFIX") or f"agenta_{_LICENSE}"
 
     user: str = os.getenv("POSTGRES_USER") or "username"
     password: str = os.getenv("POSTGRES_PASSWORD") or "password"
     port: int = int(os.getenv("POSTGRES_PORT") or "5432")
+
+    uri_core: str = os.getenv("POSTGRES_URI_CORE") or (
+        f"postgresql+asyncpg://{user}:{password}@postgres:{port}/{db_prefix}_core"
+    )
+    uri_tracing: str = os.getenv("POSTGRES_URI_TRACING") or (
+        f"postgresql+asyncpg://{user}:{password}@postgres:{port}/{db_prefix}_tracing"
+    )
+    uri_supertokens: str = os.getenv("POSTGRES_URI_SUPERTOKENS") or (
+        f"postgresql://{user}:{password}@postgres:{port}/{db_prefix}_supertokens"
+    )
 
     # Stable signed-64-bit advisory-lock key for this deployment. We mix
     # AGENTA_AUTH_KEY with the core Postgres URI so two deployments that
