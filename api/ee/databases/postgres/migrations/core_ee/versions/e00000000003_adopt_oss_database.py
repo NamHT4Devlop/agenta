@@ -13,8 +13,8 @@ Conditional by construction, so the same revision serves every flow:
 References only EE tables and forever-stable shared PKs (organizations.id,
 secrets.id), per the chain rules.
 
-Revision ID: 0ee000000003
-Revises: 0ee000000002
+Revision ID: e00000000003
+Revises: e00000000002
 Create Date: 2026-06-12 00:00:11.000000
 
 """
@@ -27,8 +27,8 @@ from alembic import op
 from ee.src.core.subscriptions.settings import get_free_plan
 
 # revision identifiers, used by Alembic.
-revision: str = "0ee000000003"
-down_revision: Union[str, None] = "0ee000000002"
+revision: str = "e00000000003"
+down_revision: Union[str, None] = "e00000000002"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
