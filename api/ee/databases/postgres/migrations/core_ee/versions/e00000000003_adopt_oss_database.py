@@ -28,7 +28,7 @@ from ee.src.core.subscriptions.settings import get_free_plan
 
 # revision identifiers, used by Alembic.
 revision: str = "e00000000003"
-down_revision: Union[str, None] = "e00000000002"
+down_revision: Union[str, None] = "0ee000000002"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
